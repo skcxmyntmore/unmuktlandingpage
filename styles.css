@@ -96,10 +96,10 @@ em { font-style: italic; }
   transition: transform .3s var(--ease), background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease);
 }
 .btn:hover { transform: translateY(-2px); }
-.btn--orange { background: var(--coral); color: var(--white); }
-.btn--orange:hover { background: var(--orange); }
-.btn--white { background: var(--coral); color: var(--white); }
-.btn--white:hover { background: var(--orange); }
+.btn--orange { background: var(--plum); color: var(--white); }
+.btn--orange:hover { background: var(--violet); }
+.btn--white { background: var(--plum); color: var(--white); }
+.btn--white:hover { background: var(--violet); }
 .btn--sm { padding: .75rem 1.25rem; font-size: .78rem; }
 .btn--lg { padding: 1.2rem 2.4rem; font-size: .92rem; }
 
@@ -439,6 +439,8 @@ em { font-style: italic; }
   margin-bottom: 2.6rem;
 }
 .closing__title em { color: var(--coral); }
+.closing .btn--white { background: var(--white); color: var(--plum); }
+.closing .btn--white:hover { background: var(--coral); color: var(--white); }
 .closing .tag { color: var(--white); background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); }
 .closing .hero__note { color: rgba(255, 255, 255, .75); }
 
