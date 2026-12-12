@@ -4,300 +4,319 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>The Conscious Founder Workshop · Building a Business You Enjoy Leading</title>
-  <meta name="description" content="An invitation-only morning for founders. Wednesday, 10 February, 9 to 11 am, SKC World, New Delhi. A small group of 20.">
+  <meta name="description" content="An invitation-only morning for founders, hosted by Abhishek Goel. Wednesday, 10 February 2027, 9 to 11 am, SKC World, New Delhi. A small group of 20.">
   <meta name="theme-color" content="#64004E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <header class="nav" id="nav">
-    <a class="nav__brand" href="#top" aria-label="SKC · The Conscious Founder Workshop">SKC</a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="#why">Why</a>
-      <a href="#morning">The morning</a>
-      <a href="#host">Host</a>
-      <a href="#details">Details</a>
-      <a href="#faq">FAQs</a>
-    </nav>
-    <a class="btn btn--small" href="#guestlist">Join the Guestlist</a>
+  <!-- Sticky header -->
+  <header class="header" id="header">
+    <div class="header__inner">
+      <a class="brand" href="#top" aria-label="SKC, back to top">SKC</a>
+
+      <nav class="menu" id="menu" aria-label="Primary">
+        <a href="#why">About the Workshop</a>
+        <a href="#agenda">Workshop Agenda</a>
+        <a href="#takeaways">Key Takeaways</a>
+        <a href="#speaker">About the Speaker</a>
+        <a href="#faq">FAQs</a>
+      </nav>
+
+      <a class="btn btn--orange btn--sm header__cta js-register" href="#register">Join the Guestlist</a>
+
+      <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span>
+      </button>
+    </div>
   </header>
 
   <main id="top">
 
-    <!-- 1. HERO -->
+    <!-- 1. Hero -->
     <section class="hero">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__inner">
-        <p class="eyebrow eyebrow--light reveal">An invitation-only morning for founders</p>
-        <h1 class="hero__title reveal">The Conscious<br>Founder Workshop</h1>
-        <p class="hero__subtitle reveal">Building a Business You Enjoy Leading</p>
-        <p class="hero__lead reveal">For founders who want to keep growing, and enjoy the journey just as much.</p>
+        <p class="tag fade">An invitation-only morning for founders</p>
+        <h1 class="hero__title fade">The <em>Conscious</em> Founder Workshop</h1>
+        <p class="hero__subtitle fade">Building a Business You <em>Enjoy</em> Leading</p>
+        <p class="hero__lead fade">For founders who want to keep growing, and enjoy the journey just as much.</p>
 
-        <ul class="hero__facts reveal" aria-label="Key details">
-          <li>Wednesday, 10 February</li>
+        <ul class="hero__facts fade" aria-label="Key details">
+          <li>Wednesday, 10 February, 2027</li>
           <li>9 to 11 am</li>
           <li>SKC office, Delhi</li>
           <li>A small group of 20</li>
         </ul>
 
-        <div class="hero__cta reveal">
-          <a class="btn btn--light" href="#guestlist">Join the Guestlist</a>
+        <div class="fade">
+          <!-- Register button 1 of 2 -->
+          <a class="btn btn--white btn--lg js-register" href="#register">Join the Guestlist</a>
           <p class="hero__note">Guest list closes 2 February</p>
         </div>
       </div>
-      <a class="hero__scroll" href="#why" aria-label="Scroll to next section"><span></span></a>
     </section>
 
-    <!-- 2. WHY THIS WORKSHOP -->
-    <section class="section section--pattern" id="why">
-      <div class="wrap wrap--split">
-        <div class="why__copy">
-          <p class="eyebrow reveal">The idea</p>
-          <h2 class="h2 reveal">Why this workshop</h2>
-          <p class="lede reveal">Being smart and emotionally intelligent has taken you far. But what if it still isn't enough to scale your business, and enjoy the life you're building?</p>
-          <p class="reveal">The missing ingredient is your ability to notice what's driving you in the moment, see how it shapes your decisions, and choose how you respond.</p>
-          <p class="reveal">As a founder, you can't control the market or how others respond. You can work on how you show up in every decision, every conversation, and every setback.</p>
-          <p class="reveal"><strong>The Conscious Founder Workshop is a private, by-invitation morning built exactly around this missing ingredient.</strong> Two hours with a small room of 20 founders, to help you grow as a founder, build a business that can scale, and find more joy in the process.</p>
+    <!-- Countdown -->
+    <section class="countdown" aria-label="Guest list countdown">
+      <div class="countdown__card fade">
+        <p class="countdown__label">Guest list <em>closes in</em></p>
+        <div class="countdown__units" id="countdown" role="timer" aria-live="off">
+          <div class="unit"><span class="unit__num" data-unit="days">00</span><span class="unit__lbl">Days</span></div>
+          <span class="unit__sep" aria-hidden="true">:</span>
+          <div class="unit"><span class="unit__num" data-unit="hours">00</span><span class="unit__lbl">Hours</span></div>
+          <span class="unit__sep" aria-hidden="true">:</span>
+          <div class="unit"><span class="unit__num" data-unit="minutes">00</span><span class="unit__lbl">Minutes</span></div>
         </div>
-
-        <figure class="video reveal">
-          <div class="video__frame" id="videoFrame">
-            <!-- Replace the button below with the real <video> or embed once Abhishek's video is shared -->
-            <button class="video__play" type="button" aria-label="Play a note from your host" id="videoPlay">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
-            </button>
-            <span class="video__tag">About one minute</span>
-          </div>
-          <figcaption>A note from your host, Abhishek Goel <span>·</span> Co-founder, Cactus Communications</figcaption>
-        </figure>
       </div>
     </section>
 
-    <!-- 3. WHAT HAPPENS IN THE TWO HOURS -->
-    <section class="section section--plum" id="morning">
-      <div class="wrap">
-        <header class="section__head section__head--center">
-          <p class="eyebrow eyebrow--light reveal">The format</p>
-          <h2 class="h2 h2--light reveal">What happens in the two hours</h2>
+    <!-- 2. Why this workshop -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="why">
+          <div class="why__text">
+            <p class="eyebrow fade">About the workshop</p>
+            <h2 class="h2 fade">Why this <em>workshop</em></h2>
+            <p class="lead fade">Being smart and emotionally intelligent has taken you far. But what if it still isn't enough to scale your business, and enjoy the life you're building?</p>
+            <p class="fade">The missing ingredient is your ability to notice what's driving you in the moment, see how it shapes your decisions, and choose how you respond.</p>
+            <p class="fade">As a founder, you can't control the market or how others respond. You can work on how you show up in every decision, every conversation, and every setback.</p>
+            <p class="fade"><strong>The Conscious Founder Workshop is a private, by-invitation morning built exactly around this missing ingredient.</strong> Two hours with a small room of 20 founders, to help you grow as a founder, build a business that can scale, and find more joy in the process.</p>
+          </div>
+
+          <figure class="video fade">
+            <div class="video__frame">
+              <!-- Abhishek's video goes here once shared. It plays only when pressed. -->
+              <img src="assets/abhishek-goel.jpg" alt="Abhishek Goel" loading="lazy">
+              <button class="video__play" id="videoPlay" type="button" aria-label="Play a note from your host">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+              </button>
+            </div>
+            <figcaption>A note from your host, <strong>Abhishek Goel</strong> · Co-founder, Cactus Communications</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. What happens in the two hours -->
+    <section class="section section--tint" id="agenda">
+      <div class="container container--mid">
+        <header class="head fade">
+          <p class="eyebrow">Workshop agenda</p>
+          <h2 class="h2">What happens in the <em>two hours</em></h2>
         </header>
 
-        <ol class="steps">
-          <li class="step reveal">
-            <span class="step__num">01</span>
-            <h3>Notice what drives you</h3>
-            <p>Much of how we lead is reaction on autopilot, not choice. The morning begins with one question: in your last hard decision, what was really driving you?</p>
+        <ol class="agenda">
+          <li class="agenda__item fade">
+            <span class="agenda__num">1</span>
+            <div>
+              <h3>Notice what drives you</h3>
+              <p>Much of how we lead is reaction on autopilot, not choice. The morning begins with one question: in your last hard decision, what was really driving you?</p>
+            </div>
           </li>
-          <li class="step reveal">
-            <span class="step__num">02</span>
-            <h3>See how it shapes you</h3>
-            <p>You reflect privately on four areas that shape how you lead, and get a first read of where you stand today. It's a mirror, not a grade, and no one else sees it.</p>
+          <li class="agenda__item fade">
+            <span class="agenda__num">2</span>
+            <div>
+              <h3>See how it shapes you</h3>
+              <p>You reflect privately on four areas that shape how you lead, and get a first read of where you stand today. It's a mirror, not a grade, and no one else sees it.</p>
+            </div>
           </li>
-          <li class="step reveal">
-            <span class="step__num">03</span>
-            <h3>Choose how you respond</h3>
-            <p>You name the one area holding you back the most, and the smallest step that would begin to move it, so you leave with something you can act on that same week.</p>
+          <li class="agenda__item fade">
+            <span class="agenda__num">3</span>
+            <div>
+              <h3>Choose how you respond</h3>
+              <p>You name the one area holding you back the most, and the smallest step that would begin to move it, so you leave with something you can act on that same week.</p>
+            </div>
           </li>
         </ol>
       </div>
     </section>
 
-    <!-- 4. WHAT YOU'LL WALK AWAY WITH -->
-    <section class="section" id="walkaway">
-      <div class="wrap wrap--narrow">
-        <p class="eyebrow reveal">The difference</p>
-        <h2 class="h2 reveal">What you'll walk away with</h2>
-        <p class="reveal">This is not a 360 review where others rate you, nor is it a personality test that puts you in a box. And it most definitely isn't leadership training that hands you one more skill to practise.</p>
-        <p class="lede reveal">You'll leave with something far harder to find: an honest look at yourself, on your own terms, and a clear sense of where you can choose differently.</p>
-        <p class="reveal">Because much of what shapes a founder can be built with help. But how you show up in the moment is something only you can change, and it's often what matters the most. That's what this morning is about.</p>
-        <blockquote class="pull reveal">
-          It may feel like a small shift. But it's where decisions stop being reactions and start becoming choices. <strong>It's where building a business you enjoy leading truly begins.</strong>
+    <!-- 4. What you'll walk away with -->
+    <section class="section" id="takeaways">
+      <div class="container container--narrow">
+        <header class="head head--left fade">
+          <p class="eyebrow">Key takeaways</p>
+          <h2 class="h2">What you'll <em>walk away</em> with</h2>
+        </header>
+        <p class="fade">This is not a 360 review where others rate you, nor is it a personality test that puts you in a box. And it most definitely isn't leadership training that hands you one more skill to practise.</p>
+        <p class="lead lead--plum fade">You'll leave with something far harder to find: an honest look at yourself, on your own terms, and a clear sense of where you can choose differently.</p>
+        <p class="fade">Because much of what shapes a founder can be built with help. But how you show up in the moment is something only you can change, and it's often what matters the most. That's what this morning is about.</p>
+        <blockquote class="pull fade">
+          It may feel like a small shift. But it's where decisions stop being reactions and start becoming choices. <em>It's where building a business you enjoy leading truly begins.</em>
         </blockquote>
       </div>
     </section>
 
-    <!-- 5. WHO WE'RE INVITING -->
-    <section class="section section--cream" id="who">
-      <div class="wrap">
-        <header class="section__head section__head--center">
-          <p class="eyebrow reveal">The room</p>
-          <h2 class="h2 reveal">Who we're inviting</h2>
-          <p class="reveal section__sub">This morning is for you if:</p>
+    <!-- 5. Who we're inviting -->
+    <section class="section section--tint" id="who">
+      <div class="container">
+        <header class="head fade">
+          <p class="eyebrow">The room</p>
+          <h2 class="h2">Who we're <em>inviting</em></h2>
+          <p class="head__sub">This morning is for you if:</p>
         </header>
 
         <ul class="cards">
-          <li class="card reveal"><span class="card__dot"></span>You've founded or co-own your business, and have been leading it for a few years</li>
-          <li class="card reveal"><span class="card__dot"></span>You're growing, or ready to grow, and want to scale with more clarity</li>
-          <li class="card reveal"><span class="card__dot"></span>You'd like the business you've built to feel lighter to lead, not heavier</li>
-          <li class="card reveal"><span class="card__dot"></span>You're curious about how you show up, not just what you do</li>
-          <li class="card reveal"><span class="card__dot"></span>You haven't yet experienced SKC's work, and you're open to a different way of looking at growth</li>
+          <li class="card fade"><span class="card__icon" aria-hidden="true">01</span><p>You've founded or co-own your business, and have been leading it for a few years</p></li>
+          <li class="card fade"><span class="card__icon" aria-hidden="true">02</span><p>You're growing, or ready to grow, and want to scale with more clarity</p></li>
+          <li class="card fade"><span class="card__icon" aria-hidden="true">03</span><p>You'd like the business you've built to feel lighter to lead, not heavier</p></li>
+          <li class="card fade"><span class="card__icon" aria-hidden="true">04</span><p>You're curious about how you show up, not just what you do</p></li>
+          <li class="card fade"><span class="card__icon" aria-hidden="true">05</span><p>You haven't yet experienced SKC's work, and you're open to a different way of looking at growth</p></li>
           <!-- TODO: additional criteria from SKC's qualification process (awaiting inputs) -->
         </ul>
 
-        <p class="center-note reveal">Since the room is kept to 20, every place on the guest list is considered personally.</p>
+        <p class="note fade">Since the room is kept to 20, every place on the guest list is considered personally.</p>
       </div>
     </section>
 
-    <!-- 6. HOST -->
-    <section class="section" id="host">
-      <div class="wrap wrap--split wrap--host">
-        <div class="host__photo reveal">
-          <div class="host__frame" role="img" aria-label="Portrait of Abhishek Goel (placeholder)">
-            <!-- Replace with: <img src="assets/abhishek.jpg" alt="Abhishek Goel"> -->
-            <span class="host__initials">AG</span>
+    <!-- 6. Hosted by Abhishek Goel (editorial profile) -->
+    <section class="section" id="speaker">
+      <div class="container">
+        <div class="speaker">
+          <figure class="speaker__photo fade">
+            <img src="assets/abhishek-goel.jpg" alt="Portrait of Abhishek Goel" loading="lazy">
+          </figure>
+
+          <div class="speaker__body">
+            <p class="eyebrow fade">About the speaker</p>
+            <h2 class="h2 fade">Hosted by <em>Abhishek Goel</em></h2>
+            <p class="speaker__role fade">Co-founder, Cactus Communications · Coach at SKC</p>
+
+            <p class="speaker__pull fade">A morning with him isn't about business theory. It's a candid conversation with a founder who has been exactly where you are.</p>
+
+            <p class="fade">Abhishek's journey as a founder began long before Cactus. In 1997, while at university, he joined AIESEC, the international youth organisation, where he went on to take on several leadership roles. In 2001, an AIESEC internship took him to Japan, where a chance encounter with a researcher who needed help editing his paper sparked an idea.</p>
+            <p class="fade">In 2002, Abhishek co-founded Cactus Communications, which has since grown into a global company working with researchers, universities, publishers and life science organisations around the world.</p>
+            <p class="fade">Along the way, he built an organisation where the business and its people grew together. Under his leadership, Cactus has been recognised among the Best Companies for Millennials and the Top 20 Companies for Remote Jobs, and Abhishek himself received the Ascent Foundation's Entrepreneur of the Year award in 2017.</p>
+            <p class="fade">For over a decade, Abhishek has also been exploring a conscious approach to life and work: how greater awareness shapes the way people lead, decide and build organisations.</p>
+            <p class="fade">Having sat in the founder's chair himself, he knows the weight of the decisions only a founder makes.</p>
+
+            <dl class="stats fade">
+              <div><dt><span class="count" data-to="20">0</span>+ years</dt><dd>building Cactus</dd></div>
+              <div><dt><span class="count" data-to="5">0</span> million+</dt><dd>researchers supported</dd></div>
+              <div><dt><span class="count" data-to="190">0</span>+</dt><dd>countries served</dd></div>
+            </dl>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="host__copy">
-          <p class="eyebrow reveal">Your host</p>
-          <h2 class="h2 reveal">Hosted by Abhishek Goel</h2>
-          <p class="host__role reveal">Co-founder, Cactus Communications · Coach at SKC</p>
+    <!-- 7. The details -->
+    <section class="details" id="details">
+      <div class="map">
+        <iframe
+          title="Map of SKC World, New Delhi"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Espire+Infrastructure,+Mohan+Cooperative+Industrial+Estate,+Saidabad,+New+Delhi+110044&z=16&output=embed"></iframe>
+      </div>
 
-          <dl class="stats reveal">
-            <div><dt><span class="count" data-to="20">0</span>+ years</dt><dd>building Cactus</dd></div>
-            <div><dt><span class="count" data-to="5">0</span> million+</dt><dd>researchers supported</dd></div>
-            <div><dt><span class="count" data-to="190">0</span>+</dt><dd>countries served</dd></div>
+      <div class="container">
+        <div class="details__panel fade">
+          <h2 class="h2">The <em>details</em></h2>
+          <dl class="details__grid">
+            <div><dt>When</dt><dd>Wednesday, 10 February · 9 to 11 am</dd></div>
+            <div class="details__wide"><dt>Where</dt><dd>SKC World, A-41, Ground Floor, Espire Infrastructure, NH-19, Saidabad, Block B, Mohan Cooperative Industrial Estate, New Delhi, Delhi 110044</dd></div>
+            <div><dt>Group</dt><dd>A small group of 20 founders</dd></div>
+            <div><dt>Guest list closes</dt><dd>Tuesday, 2 February</dd></div>
+            <div><dt>Entry</dt><dd>Complimentary as SKC's guest</dd></div>
           </dl>
-
-          <p class="reveal">Abhishek's journey as a founder began long before Cactus. In 1997, while at university, he joined AIESEC, the international youth organisation, where he went on to take on several leadership roles. In 2001, an AIESEC internship took him to Japan, where a chance encounter with a researcher who needed help editing his paper sparked an idea.</p>
-          <p class="reveal">In 2002, Abhishek co-founded Cactus Communications, which has since grown into a global company working with researchers, universities, publishers and life science organisations around the world.</p>
-          <p class="reveal">Along the way, he built an organisation where the business and its people grew together. Under his leadership, Cactus has been recognised among the Best Companies for Millennials and the Top 20 Companies for Remote Jobs, and Abhishek himself received the Ascent Foundation's Entrepreneur of the Year award in 2017.</p>
-          <p class="reveal">For over a decade, Abhishek has also been exploring a conscious approach to life and work: how greater awareness shapes the way people lead, decide and build organisations.</p>
-          <p class="reveal host__close">Having sat in the founder's chair himself, he knows the weight of the decisions only a founder makes. A morning with him isn't about business theory. It's a candid conversation with a founder who has been exactly where you are.</p>
         </div>
       </div>
     </section>
 
-    <!-- 7. ABOUT SKC -->
-    <section class="section section--charcoal" id="about">
-      <div class="wrap wrap--narrow center">
-        <p class="eyebrow eyebrow--coral reveal">Who's hosting</p>
-        <h2 class="h2 h2--light reveal">About SKC</h2>
-        <p class="lede lede--light reveal">Since 1999, SKC has worked with entrepreneurs, business families and leaders, helping them build businesses and lives with greater awareness.</p>
-        <p class="reveal">Founded by Sameer and Shalini Kamboj, its work is rooted in Conscious Entrepreneurship: the belief that how a founder grows matters as much as how the business grows. Through programmes like the Conscious Entrepreneurship Program, founders learn to lead with clarity, build with purpose, and enjoy the journey along the way.</p>
-        <p class="reveal">The Conscious Founder Workshop is a first step into that work: two hours to experience SKC's approach first-hand.</p>
-      </div>
-    </section>
-
-    <!-- 8. DETAILS -->
-    <section class="section section--pattern" id="details">
-      <div class="wrap">
-        <header class="section__head section__head--center">
-          <p class="eyebrow reveal">At a glance</p>
-          <h2 class="h2 reveal">The details</h2>
-        </header>
-
-        <dl class="details reveal">
-          <div><dt>When</dt><dd>Wednesday, 10 February · 9 to 11 am</dd></div>
-          <div><dt>Where</dt><dd>SKC World, A-41, Ground Floor, Espire Infrastructure, NH-19, Saidabad, Block B, Mohan Cooperative Industrial Estate, New Delhi, Delhi 110044</dd></div>
-          <div><dt>Group</dt><dd>A small group of 20 founders</dd></div>
-          <div><dt>Guest list closes</dt><dd>Tuesday, 2 February</dd></div>
-          <div><dt>Entry</dt><dd>By invitation as SKC's guest</dd></div>
-        </dl>
-
-        <div class="map reveal">
-          <iframe
-            title="Map of SKC World, New Delhi"
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade"
-            src="https://www.google.com/maps?q=Espire+Infrastructure+Mohan+Cooperative+Industrial+Estate+Saidabad+New+Delhi+110044&output=embed"></iframe>
-        </div>
-      </div>
-    </section>
-
-    <!-- 9. WHAT HAPPENS NEXT -->
+    <!-- 8. What happens next -->
     <section class="section" id="next">
-      <div class="wrap wrap--narrow">
-        <header class="section__head section__head--center">
-          <p class="eyebrow reveal">The process</p>
-          <h2 class="h2 reveal">What happens next</h2>
-          <p class="reveal section__sub">Since the room is kept to 20, every place is confirmed personally. Here's how it works:</p>
+      <div class="container">
+        <header class="head fade">
+          <p class="eyebrow">The process</p>
+          <h2 class="h2">What happens <em>next</em></h2>
+          <p class="head__sub">Since the room is kept to 20, every place is considered personally. Here's how it works:</p>
         </header>
 
-        <ol class="timeline">
-          <li class="reveal"><h3>You join the guest list.</h3><p>Fill in a short form. It takes just a couple of minutes.</p></li>
-          <li class="reveal"><h3>Our team reaches out to you within 48 hours.</h3><p>We'll get in touch to learn a little more about you.</p></li>
-          <li class="reveal"><h3>We have a short conversation.</h3><p>A quick chat with our team, along with a few short questions, so we can make sure the morning is right for you.</p></li>
-          <li class="reveal"><h3>Your place is confirmed.</h3><p>You'll receive your invitation, with everything you need for the morning.</p></li>
+        <ol class="journey" id="journey">
+          <li class="journey__step is-active">
+            <span class="journey__dot"></span>
+            <h3>You join the guest list.</h3>
+            <p>Fill in a short form with a few reflective questions. It takes just a few minutes, and a note from us will reach your inbox right away.</p>
+          </li>
+          <li class="journey__step">
+            <span class="journey__dot"></span>
+            <h3>Our team calls you within 48 hours.</h3>
+            <p>A short call to tell you more about the morning and get to know you, so we can see together whether it's the right fit.</p>
+          </li>
+          <li class="journey__step">
+            <span class="journey__dot"></span>
+            <h3>You join our founders' community.</h3>
+            <p>Once we've connected, we'll welcome you into a private community, where we'll share a few reflective reads in the lead-up to the morning.</p>
+          </li>
+          <li class="journey__step journey__step--end">
+            <span class="journey__dot"></span>
+            <h3>10 February</h3>
+            <p>The morning itself, 9 to 11 am at SKC World, New Delhi.</p>
+          </li>
         </ol>
       </div>
     </section>
 
-    <!-- 10. FAQ -->
-    <section class="section section--cream" id="faq">
-      <div class="wrap wrap--narrow">
-        <header class="section__head section__head--center">
-          <p class="eyebrow reveal">Good to know</p>
-          <h2 class="h2 reveal">Questions you may have</h2>
+    <!-- 9. FAQs -->
+    <section class="section section--tint" id="faq">
+      <div class="container container--narrow">
+        <header class="head fade">
+          <p class="eyebrow">FAQs</p>
+          <h2 class="h2">Questions you <em>may have</em></h2>
         </header>
 
-        <div class="faq reveal">
-          <details>
-            <summary>Is there a fee to attend?</summary>
+        <div class="faq">
+          <details class="fade">
+            <summary>Is there a fee to attend?<span class="faq__icon" aria-hidden="true"></span></summary>
             <p>No. Every founder on the guest list attends as SKC's guest.</p>
           </details>
-          <details>
-            <summary>What happens after I join the guest list?</summary>
+          <details class="fade">
+            <summary>What happens after I join the guest list?<span class="faq__icon" aria-hidden="true"></span></summary>
             <p>Our team will get in touch within 48 hours. Since the group is small, every place is confirmed personally.</p>
           </details>
-          <details>
-            <summary>Is there any commitment after the workshop?</summary>
-            <p>None at all. The morning stands on its own, with no programme to sign up for afterwards.</p>
-          </details>
-          <details>
-            <summary>Will my reflections be shared with anyone?</summary>
+          <details class="fade">
+            <summary>Will my reflections be shared with anyone?<span class="faq__icon" aria-hidden="true"></span></summary>
             <p>No. Everything you reflect on during the morning stays with you.</p>
           </details>
-          <details>
-            <summary>Do I need to prepare anything?</summary>
+          <details class="fade">
+            <summary>Do I need to prepare anything?<span class="faq__icon" aria-hidden="true"></span></summary>
             <p>Nothing. Just come as you are. Everything you need will be there on the day.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- 11. CLOSING INVITATION + FORM -->
-    <section class="section section--close" id="guestlist">
-      <div class="wrap wrap--narrow center">
-        <p class="eyebrow eyebrow--light reveal">The invitation</p>
-        <h2 class="h2 h2--light h2--xl reveal">Twenty founders.<br>One unhurried morning with Abhishek Goel.</h2>
-        <p class="lede lede--light reveal">If this feels like the conversation you've been meaning to have, we'd be glad to have you in the room.</p>
-
-        <div class="formcard reveal" id="formCard">
-          <h3>Join the Guestlist</h3>
-
-          <!--
-            Replace this placeholder form with the Zoho form embed, e.g.
-            <iframe src="https://forms.zohopublic.in/..." ...></iframe>
-            The thank-you panel below is shown once the form is submitted.
-          -->
-          <form id="guestForm" novalidate>
-            <label>Full name<input type="text" name="name" autocomplete="name" required></label>
-            <label>Email<input type="email" name="email" autocomplete="email" required></label>
-            <label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
-            <label>Company and your role<input type="text" name="company" autocomplete="organization"></label>
-            <button class="btn" type="submit">Join the Guestlist</button>
-            <p class="formcard__note">Guest list closes 2 February</p>
-          </form>
-
-          <div class="thanks" id="thanks" hidden>
-            <h3>Thank you for joining the guest list.</h3>
-            <p>You'll find an email from us in your inbox shortly, and our team will be in touch within 48 hours. In the meantime, save the date: Wednesday, 10 February, 9 to 11 am!</p>
-            <a class="btn btn--ghost" id="addCal" href="#" download="conscious-founder-workshop.ics">Add to calendar</a>
-          </div>
+    <!-- 10. Closing invitation -->
+    <section class="closing" id="register">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="closing__inner">
+        <p class="tag fade">The invitation</p>
+        <h2 class="closing__title fade">Twenty founders. One <em>unhurried</em> morning with Abhishek Goel.</h2>
+        <div class="fade">
+          <!-- Register button 2 of 2. Opens the Zoho form once its link is added in script.js -->
+          <a class="btn btn--white btn--lg js-register" href="#register">Join the Guestlist</a>
+          <p class="hero__note">Guest list closes 2 February</p>
         </div>
-
-        <p class="ask reveal">Have a question? <!-- TODO: WhatsApp / email link (awaiting contact) --><span>Write to us</span></p>
+        <!-- TODO: "Have a question?" link, once a WhatsApp number or email is shared -->
       </div>
     </section>
 
   </main>
 
   <footer class="footer">
-    <p><strong>SKC</strong> · The Conscious Founder Workshop</p>
-    <p>© <span id="year"></span> SKC. All rights reserved.</p>
+    <div class="container footer__inner">
+      <span class="brand brand--footer">SKC</span>
+      <span>The Conscious Founder Workshop</span>
+      <span>© <span id="year">2026</span> SKC</span>
+    </div>
   </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>
 </body>
