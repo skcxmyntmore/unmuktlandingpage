@@ -3,7 +3,7 @@
 Static site, no build step. Open `index.html`, or serve the folder with any static server.
 
 - `index.html`: page content, from the revised landing page copy
-- `styles.css`: SKC palette used quietly: white, charcoal (#242424) as the lead colour, coral (#DD654D) as a light accent
+- `styles.css`: coral-led palette: SKC coral (#DD654D) on white with soft blush surfaces and a deep warm tone for text
 - `script.js`: sticky header, countdown to 2 Feb 2027, fade-ins, count-up stats, register buttons
 - `assets/abhishek-goel.jpg`: host portrait
 
