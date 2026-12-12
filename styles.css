@@ -49,6 +49,33 @@ strong { font-weight: 600; }
 em { font-style: italic; }
 :focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; border-radius: 4px; }
 
+/* ---------- Moving background glow ---------- */
+.aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.aurora span {
+  position: absolute; border-radius: 50%;
+  width: 62vmax; height: 62vmax;
+  will-change: transform;
+}
+.aurora span:nth-child(1) {   /* light violet */
+  top: -22vmax; left: -16vmax;
+  background: radial-gradient(closest-side, rgba(134, 0, 200, .20), rgba(134, 0, 200, .07) 55%, transparent 100%);
+  animation: drift-a 26s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(2) {   /* soft orange */
+  bottom: -26vmax; right: -14vmax;
+  background: radial-gradient(closest-side, rgba(255, 89, 34, .20), rgba(255, 89, 34, .07) 55%, transparent 100%);
+  animation: drift-b 30s ease-in-out infinite alternate;
+}
+.aurora span:nth-child(3) {   /* coral blend */
+  top: 28vh; left: 30vw;
+  width: 48vmax; height: 48vmax;
+  background: radial-gradient(closest-side, rgba(221, 101, 77, .16), rgba(221, 101, 77, .05) 55%, transparent 100%);
+  animation: drift-c 34s ease-in-out infinite alternate;
+}
+@keyframes drift-a { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(38vw, 22vh) scale(1.15); } 100% { transform: translate(18vw, 58vh) scale(.95); } }
+@keyframes drift-b { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-40vw, -26vh) scale(1.2); } 100% { transform: translate(-16vw, -60vh) scale(.95); } }
+@keyframes drift-c { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-30vw, 30vh) scale(1.25); } 100% { transform: translate(24vw, -20vh) scale(.9); } }
+
 /* ---------- Layout ---------- */
 .container { width: min(1160px, 100% - 3rem); margin-inline: auto; }
 .container--mid { width: min(920px, 100% - 3rem); }
@@ -149,9 +176,7 @@ em { font-style: italic; }
   display: grid; place-items: center;
   padding: calc(var(--header-h) + 3rem) 1.5rem 9rem;
   text-align: center; color: var(--ink);
-  background:
-    radial-gradient(ellipse 50% 45% at 0% 0%, rgba(134, 0, 200, .07), transparent 70%),
-    linear-gradient(180deg, var(--white) 0%, var(--blush) 100%);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .35) 0%, rgba(252, 239, 235, .55) 100%);
 }
 .hero__glow {
   position: absolute; left: 50%; bottom: -38%;
@@ -473,7 +498,7 @@ em { font-style: italic; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade, .journey__step { opacity: 1; transform: none; transition: none; }
-  .hero__glow { animation: none; }
+  .hero__glow, .aurora span { animation: none; }
   .unit__num.is-flip { animation: none; }
 }
 
