@@ -5,7 +5,7 @@
      Paste the Zoho form link here when it's ready. Every "Join the
      Guestlist" button (header, hero, closing) will then open it.
   ------------------------------------------------------------------ */
-  var REGISTER_URL = '';
+  var REGISTER_URL = 'https://zfrmz.in/vG6mjLl3vncC5oDPncPZ';
 
   // Guest list closes at the end of Tuesday, 2 February 2027 (IST).
   var CLOSES_AT = new Date('2027-02-02T23:59:59+05:30');
@@ -13,8 +13,6 @@
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-
-  $('#year').textContent = new Date().getFullYear();
 
   /* ---------- Sticky header ---------- */
   var header = $('#header');
@@ -72,24 +70,40 @@
   var fades = $$('.fade');
   if ('IntersectionObserver' in window && !reduceMotion) {
     var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      entries.forEach(function (e) { e.target.classList.toggle('is-in', e.isIntersecting); });
+    }, { threshold: 0.1, rootMargin: '-6% 0px -6% 0px' });
     fades.forEach(function (el) { io.observe(el); });
   } else {
     fades.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- Journey progress ---------- */
+  /* ---------- Journey: keeps moving on to the next step ---------- */
   var journey = $('#journey');
+  var jSteps = $$('.journey__step', journey);
+  var jIndex = 0, jTimer = null;
+  function setStep(i) {
+    jIndex = i;
+    journey.style.setProperty('--p', i);
+    jSteps.forEach(function (s, n) {
+      s.classList.toggle('is-active', n === i);
+      s.classList.toggle('is-done', n < i);
+    });
+  }
+  function startJourney() {
+    if (jTimer) return;
+    jTimer = setInterval(function () { setStep((jIndex + 1) % jSteps.length); }, 2600);
+  }
+  function stopJourney() { clearInterval(jTimer); jTimer = null; }
   if ('IntersectionObserver' in window && !reduceMotion) {
-    var jo = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { journey.classList.add('is-in'); jo.disconnect(); }
-    }, { threshold: 0.35 });
-    jo.observe(journey);
+    setStep(0);
+    new IntersectionObserver(function (entries) {
+      var on = entries[0].isIntersecting;
+      journey.classList.toggle('is-in', on);
+      if (on) startJourney(); else stopJourney();
+    }, { threshold: 0.3 }).observe(journey);
   } else {
     journey.classList.add('is-in');
+    setStep(jSteps.length - 1);
   }
 
   /* ---------- Count-up stats ---------- */
