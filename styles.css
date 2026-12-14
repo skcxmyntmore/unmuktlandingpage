@@ -530,6 +530,7 @@ em { font-style: italic; }
 .closing__title em { color: var(--coral); }
 .closing .btn--white { background: var(--white); color: var(--plum); }
 .closing .btn--white:hover { background: var(--coral); color: var(--white); }
+.closing .tag { text-transform: uppercase; letter-spacing: .14em; font-size: .9rem; }
 .closing .hero__note { color: rgba(255, 255, 255, .92); }
 
 /* ---------- Footer ---------- */
