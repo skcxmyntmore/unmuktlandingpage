@@ -183,12 +183,12 @@ em { font-style: italic; }
   padding: calc(var(--header-h) + 3rem) 1.5rem 9rem;
   text-align: center; color: var(--ink);
   background:
-    radial-gradient(ellipse 60% 65% at 4% 10%, rgba(134, 0, 200, .50), transparent 72%),
-    radial-gradient(ellipse 55% 60% at 98% 12%, rgba(255, 89, 34, .42), transparent 72%),
-    radial-gradient(ellipse 70% 55% at 50% 108%, rgba(221, 101, 77, .60), transparent 72%),
-    radial-gradient(ellipse 45% 45% at 88% 78%, rgba(134, 0, 200, .22), transparent 75%),
-    radial-gradient(ellipse 45% 45% at 12% 82%, rgba(255, 89, 34, .24), transparent 75%),
-    linear-gradient(160deg, #F3DDF7 0%, #F9E6F0 45%, #FBD9CC 100%);
+    radial-gradient(ellipse 60% 65% at 4% 10%, rgba(134, 0, 200, .40), transparent 72%),
+    radial-gradient(ellipse 55% 60% at 98% 12%, rgba(255, 89, 34, .34), transparent 72%),
+    radial-gradient(ellipse 70% 55% at 50% 108%, rgba(221, 101, 77, .48), transparent 72%),
+    radial-gradient(ellipse 45% 45% at 88% 78%, rgba(134, 0, 200, .18), transparent 75%),
+    radial-gradient(ellipse 45% 45% at 12% 82%, rgba(255, 89, 34, .19), transparent 75%),
+    linear-gradient(160deg, #F5E4F9 0%, #FAEBF3 45%, #FCE1D6 100%);
 }
 .hero__glow {
   position: absolute; left: 50%; bottom: -38%;
