@@ -407,7 +407,7 @@ em { font-style: italic; }
 .road path { fill: none; stroke-linejoin: round; }
 .road__edge { stroke: var(--silver); stroke-width: 58; }
 .road__body { stroke: var(--grey); stroke-width: 46; }
-.road__dash { stroke: var(--white); stroke-width: 3; stroke-dasharray: 14 14; opacity: .85; animation: drive 2.4s linear infinite; }
+.road__dash { stroke: var(--white); stroke-width: 3; stroke-dasharray: 14 14; opacity: .85; animation: drive 1.4s linear infinite; }
 @keyframes drive { to { stroke-dashoffset: -28; } }
 .road__prog { stroke: var(--orange); stroke-width: 5; stroke-linecap: round; transition: opacity .45s var(--ease); }
 .road__car { fill: var(--white); stroke: var(--orange); stroke-width: 4; transition: opacity .45s var(--ease); }
