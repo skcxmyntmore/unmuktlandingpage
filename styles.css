@@ -389,10 +389,10 @@ em { font-style: italic; }
 .details__grid dt { font-size: .7rem; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--coral); margin-bottom: .4rem; }
 .details__grid dd { margin: 0; font-size: 1rem; line-height: 1.6; }
 
-.details__grid > div:first-child dd, .details__grid > div:last-child dd { white-space: nowrap; }
+.details__grid > div:last-child dd { white-space: nowrap; }
 @media (max-width: 680px) {
   .details__panel { padding: 1.6rem 1.25rem; }
-  .details__grid > div:first-child dd, .details__grid > div:last-child dd { font-size: clamp(.74rem, 3.9vw, .95rem); }
+  .details__grid > div:last-child dd { font-size: clamp(.74rem, 3.9vw, .95rem); }
 }
 
 /* ---------- Journey (what happens next) ---------- */
