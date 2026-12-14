@@ -322,7 +322,7 @@ em { font-style: italic; }
 /* ---------- Takeaways ---------- */
 .pull {
   margin: 2.6rem 0 0; padding: .2rem 0 .2rem 1.6rem;
-  border-left: 2px solid var(--violet);
+  border-left: 3px solid var(--ink);
   font-family: var(--serif); font-size: clamp(1.45rem, 2.6vw, 1.9rem); line-height: 1.4; color: var(--plum);
 }
 .pull em { color: var(--coral); }
@@ -330,12 +330,13 @@ em { font-style: italic; }
 /* ---------- Who cards ---------- */
 .cards {
   list-style: none; margin: 0; padding: 0;
-  display: grid; grid-template-columns: repeat(5, 1fr); gap: 1.1rem;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem;
 }
 .card {
   position: relative; overflow: hidden;
-  display: flex; flex-direction: column; gap: 1.2rem;
-  padding: 2rem 1.5rem 1.8rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1.2rem;
+  flex: 1 1 170px; max-width: 220px; min-height: 130px;
+  padding: 2.2rem 1.2rem 1.8rem; text-align: center;
   background: var(--white);
   border-radius: var(--radius);
   box-shadow: var(--shadow);
@@ -353,7 +354,7 @@ em { font-style: italic; }
 }
 @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
 @keyframes sheen { to { background-position: -200% 0; } }
-.card p { margin: 0; font-size: .95rem; line-height: 1.6; font-weight: 600; color: var(--ink); }
+.card p { margin: 0; font-size: 1.15rem; line-height: 1.4; font-weight: 600; color: var(--ink); }
 .card__icon {
   display: grid; place-items: center;
   width: 2.6rem; height: 2.6rem; border-radius: 50%;
@@ -367,6 +368,8 @@ em { font-style: italic; }
 .card:nth-child(5) .card__icon { animation-delay: -2.4s; }
 @keyframes ring { 0% { box-shadow: 0 0 0 0 rgba(221, 101, 77, .4); } 70%, 100% { box-shadow: 0 0 0 12px rgba(221, 101, 77, 0); } }
 .note { margin: 2.8rem 0 0; text-align: center; font-family: var(--serif); font-style: italic; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.3; color: var(--plum); }
+.who__line { margin: 2.4rem 0 0; text-align: center; font-size: clamp(1.15rem, 2vw, 1.4rem); font-weight: 500; color: var(--ink); }
+.who__line + .note { margin-top: 1.4rem; }
 .who__cta { margin-top: 2.2rem; text-align: center; }
 
 /* ---------- Speaker (editorial) ---------- */
@@ -385,8 +388,8 @@ em { font-style: italic; }
 .speaker__photo:hover img { filter: none; }
 .speaker__role { margin: -.4rem 0 2rem; font-weight: 500; color: var(--coral); }
 .speaker__pull {
-  margin: 0 0 2rem; padding-left: 1.4rem;
-  border-left: 2px solid var(--violet);
+  margin: 2.2rem 0 0; padding-left: 1.4rem;
+  border-left: 3px solid var(--ink);
   font-family: var(--serif); font-style: italic;
   font-size: clamp(1.5rem, 2.6vw, 1.95rem); line-height: 1.35; color: var(--plum);
 }
@@ -566,7 +569,6 @@ em { font-style: italic; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
-  .cards { grid-template-columns: repeat(3, 1fr); }
   .menu { gap: 1.3rem; }
 }
 @media (max-width: 960px) {
@@ -591,9 +593,7 @@ em { font-style: italic; }
   .details__grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 680px) {
-  .cards { grid-template-columns: 1fr; }
-  .card { flex-direction: row; align-items: flex-start; }
-  .card__icon { flex: none; }
+  .card { flex: 1 1 40%; max-width: none; min-height: 100px; }
   .countdown__card { flex-direction: column; text-align: center; gap: 1.2rem; padding: 1.6rem 1rem; }
   .countdown__units { gap: .4rem; }
   .unit { gap: .45rem; }
