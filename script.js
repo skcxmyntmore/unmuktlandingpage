@@ -77,33 +77,96 @@
     fades.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  /* ---------- Journey: keeps moving on to the next step ---------- */
+  /* ---------- Process: a winding road, with a traveller that keeps moving to the next step ---------- */
   var journey = $('#journey');
   var jSteps = $$('.journey__step', journey);
-  var jIndex = 0, jTimer = null;
-  function setStep(i) {
+  var road = $('#road'), roadBody = $('#roadBody'), roadProg = $('#roadProg'), roadCar = $('#roadCar'), roadTmp = $('#roadTmp');
+  var NS = jSteps.length;
+  var lens = [], total = 0, cur = 0, jIndex = reduceMotion ? NS - 1 : 0, jTimer = null, jRaf = 0, jReset = 0;
+
+  function setStates(i) {
     jIndex = i;
-    journey.style.setProperty('--p', i);
     jSteps.forEach(function (s, n) {
       s.classList.toggle('is-active', n === i);
       s.classList.toggle('is-done', n < i);
     });
   }
-  function startJourney() {
-    if (jTimer) return;
-    jTimer = setInterval(function () { setStep((jIndex + 1) % jSteps.length); }, 2600);
+  function paint() {
+    roadProg.style.strokeDasharray = total + ' ' + total;
+    roadProg.style.strokeDashoffset = String(total - cur);
+    var p = roadBody.getPointAtLength(cur);
+    roadCar.setAttribute('cx', p.x.toFixed(1));
+    roadCar.setAttribute('cy', p.y.toFixed(1));
   }
+  function goTo(i, instant) {
+    cancelAnimationFrame(jRaf);
+    var from = cur, to = lens[i];
+    if (instant || reduceMotion) { cur = to; paint(); setStates(i); return; }
+    var t0 = null, dur = 1800;
+    jRaf = requestAnimationFrame(function step(t) {
+      if (t0 === null) t0 = t;
+      var p = Math.min((t - t0) / dur, 1);
+      var e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+      cur = from + (to - from) * e;
+      paint();
+      if (p < 1) jRaf = requestAnimationFrame(step); else setStates(i);
+    });
+  }
+  function curve(a, b, vertical) {
+    var d;
+    if (vertical) {
+      d = (b.y - a.y) / 2;
+      return ' C' + a.x.toFixed(1) + ' ' + (a.y + d).toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + (b.y - d).toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+    }
+    d = (b.x - a.x) / 2;
+    return ' C' + (a.x + d).toFixed(1) + ' ' + a.y.toFixed(1) + ' ' + (b.x - d).toFixed(1) + ' ' + b.y.toFixed(1) + ' ' + b.x.toFixed(1) + ' ' + b.y.toFixed(1);
+  }
+  function buildRoad() {
+    var jr = journey.getBoundingClientRect();
+    var W = jr.width, H = jr.height;
+    var vertical = window.matchMedia('(max-width: 960px)').matches;
+    var pts = jSteps.map(function (s) {
+      var r = $('.journey__dot', s).getBoundingClientRect();
+      return { x: r.left - jr.left + r.width / 2, y: r.top - jr.top + r.height / 2 };
+    });
+    var first = pts[0], last = pts[NS - 1];
+    var d = vertical
+      ? 'M' + first.x.toFixed(1) + ' 0 L' + first.x.toFixed(1) + ' ' + first.y.toFixed(1)
+      : 'M0 ' + first.y.toFixed(1) + ' L' + first.x.toFixed(1) + ' ' + first.y.toFixed(1);
+    var prefixes = [d];
+    for (var n = 1; n < NS; n++) { d += curve(pts[n - 1], pts[n], vertical); prefixes.push(d); }
+    d += vertical
+      ? ' L' + last.x.toFixed(1) + ' ' + H.toFixed(1)
+      : ' L' + W.toFixed(1) + ' ' + last.y.toFixed(1);
+    road.setAttribute('viewBox', '0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1));
+    ['roadEdge', 'roadBody', 'roadDash', 'roadProg'].forEach(function (id) { $('#' + id).setAttribute('d', d); });
+    lens = prefixes.map(function (p) { roadTmp.setAttribute('d', p); return roadTmp.getTotalLength(); });
+    total = roadBody.getTotalLength();
+    goTo(jIndex, true);
+  }
+
+  function advance() {
+    if (jIndex < NS - 1) { goTo(jIndex + 1); return; }
+    road.classList.add('is-reset');
+    clearTimeout(jReset);
+    jReset = setTimeout(function () { goTo(0, true); road.classList.remove('is-reset'); }, 550);
+  }
+  function startJourney() { if (!jTimer) jTimer = setInterval(advance, 3300); }
   function stopJourney() { clearInterval(jTimer); jTimer = null; }
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    setStep(0);
-    new IntersectionObserver(function (entries) {
-      var on = entries[0].isIntersecting;
-      journey.classList.toggle('is-in', on);
-      if (on) startJourney(); else stopJourney();
-    }, { threshold: 0.3 }).observe(journey);
+
+  buildRoad();
+  if ('ResizeObserver' in window) {
+    var rq = 0;
+    new ResizeObserver(function () { cancelAnimationFrame(rq); rq = requestAnimationFrame(buildRoad); }).observe(journey);
   } else {
-    journey.classList.add('is-in');
-    setStep(jSteps.length - 1);
+    window.addEventListener('resize', buildRoad);
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(buildRoad);
+
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) startJourney(); else stopJourney();
+    }, { threshold: 0.25 }).observe(journey);
   }
 
   /* ---------- Count-up stats ---------- */
@@ -132,7 +195,8 @@
   var cells = {
     days: $('[data-unit="days"]'),
     hours: $('[data-unit="hours"]'),
-    minutes: $('[data-unit="minutes"]')
+    minutes: $('[data-unit="minutes"]'),
+    seconds: $('[data-unit="seconds"]')
   };
   function pad(n) { return n < 10 ? '0' + n : String(n); }
   function setCell(el, val) {
@@ -145,14 +209,14 @@
     }
   }
   function tickCountdown() {
-    var ms = Math.max(0, CLOSES_AT - new Date());
-    var mins = Math.floor(ms / 60000);
-    setCell(cells.days, pad(Math.floor(mins / 1440)));
-    setCell(cells.hours, pad(Math.floor(mins / 60) % 24));
-    setCell(cells.minutes, pad(mins % 60));
+    var secs = Math.floor(Math.max(0, CLOSES_AT - new Date()) / 1000);
+    setCell(cells.days, pad(Math.floor(secs / 86400)));
+    setCell(cells.hours, pad(Math.floor(secs / 3600) % 24));
+    setCell(cells.minutes, pad(Math.floor(secs / 60) % 60));
+    setCell(cells.seconds, pad(secs % 60));
   }
   tickCountdown();
-  setInterval(tickCountdown, 1000);
+  setInterval(tickCountdown, 250);
 
   /* ---------- Video ---------- */
   var play = $('#videoPlay');

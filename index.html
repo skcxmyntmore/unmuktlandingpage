@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#64004E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Montserrat:wght@400;500;600&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -40,6 +40,39 @@
     <!-- 1. Hero -->
     <section class="hero">
       <div class="hero__glow" aria-hidden="true"></div>
+      <!-- Faded line art: awareness rings, a lotus (the conscious founder) and a rising path (the business) -->
+      <svg class="hero__art" viewBox="0 0 1000 700" fill="none" aria-hidden="true" focusable="false">
+        <defs>
+          <g id="petalsL">
+            <path d="M500 540 C430 520 385 450 395 360 C450 385 490 450 500 540 Z"/>
+            <path d="M500 540 C410 545 330 500 305 420 C370 420 455 460 500 540 Z"/>
+            <path d="M500 540 C400 570 290 550 235 480 C305 465 430 485 500 540 Z"/>
+          </g>
+        </defs>
+        <g class="art-rings">
+          <circle cx="500" cy="400" r="130"/>
+          <circle cx="500" cy="400" r="200" stroke-dasharray="2 9"/>
+          <circle cx="500" cy="400" r="275"/>
+          <circle cx="500" cy="400" r="355" stroke-dasharray="2 9"/>
+          <circle cx="500" cy="400" r="440"/>
+        </g>
+        <g class="art-growth">
+          <path d="M40 640 C200 630 290 560 410 500 S640 360 760 290 S900 190 960 120" stroke-dasharray="7 10"/>
+          <circle cx="410" cy="500" r="7"/>
+          <circle cx="760" cy="290" r="7"/>
+          <circle cx="960" cy="120" r="7"/>
+          <path d="M938 118 L960 120 L956 142"/>
+        </g>
+        <g class="art-lotus">
+          <path d="M500 540 C455 490 450 380 500 290 C550 380 545 490 500 540 Z"/>
+          <use href="#petalsL"/>
+          <use href="#petalsL" transform="translate(1000 0) scale(-1 1)"/>
+          <circle cx="500" cy="262" r="9"/>
+          <circle cx="500" cy="262" r="22" stroke-dasharray="2 5"/>
+          <path d="M330 575 Q500 602 670 575"/>
+          <path d="M395 596 Q500 614 605 596"/>
+        </g>
+      </svg>
       <div class="hero__inner">
         <p class="tag fade">An invitation-only morning for founders</p>
         <h1 class="hero__title fade">The <em>Conscious</em> Founder Workshop</h1>
@@ -56,7 +89,7 @@
         <div class="fade">
           <!-- Register button 1 of 2 -->
           <a class="btn btn--white btn--lg js-register" href="https://zfrmz.in/vG6mjLl3vncC5oDPncPZ" target="_blank" rel="noopener">Join the Guestlist</a>
-          <p class="hero__note">Guest list closes 2 February</p>
+          <p class="hero__note">Guest list closes 2 February 2027</p>
         </div>
       </div>
     </section>
@@ -71,6 +104,8 @@
           <div class="unit"><span class="unit__num" data-unit="hours">00</span><span class="unit__lbl">Hours</span></div>
           <span class="unit__sep" aria-hidden="true">:</span>
           <div class="unit"><span class="unit__num" data-unit="minutes">00</span><span class="unit__lbl">Minutes</span></div>
+          <span class="unit__sep" aria-hidden="true">:</span>
+          <div class="unit"><span class="unit__num" data-unit="seconds">00</span><span class="unit__lbl">Seconds</span></div>
         </div>
       </div>
     </section>
@@ -96,7 +131,7 @@
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
               </button>
             </div>
-            <figcaption>A note from your host, <strong>Abhishek Goel</strong> · Co-founder, Cactus Communications</figcaption>
+            <figcaption>A note from your host, <a href="https://www.linkedin.com/in/abgoel/" target="_blank" rel="noopener">Abhishek Goel</a> · Co-founder, Cactus Communications</figcaption>
           </figure>
         </div>
       </div>
@@ -171,6 +206,10 @@
         </ul>
 
         <p class="note fade">Since the room is kept to 20, every place on the guest list is considered personally.</p>
+
+        <div class="who__cta fade">
+          <a class="btn btn--white btn--lg js-register" href="https://zfrmz.in/vG6mjLl3vncC5oDPncPZ" target="_blank" rel="noopener">Join the Guestlist</a>
+        </div>
       </div>
     </section>
 
@@ -222,7 +261,7 @@
             <div><dt>When</dt><dd>Wednesday, 10 February<br>9 to 11 am</dd></div>
             <div class="details__wide"><dt>Where</dt><dd>SKC World, A-41, Ground Floor, Espire Infrastructure, NH-19, Saidabad, Block B, Mohan Cooperative Industrial Estate, New Delhi, Delhi 110044</dd></div>
             <div><dt>Group</dt><dd>A small group of 20 founders</dd></div>
-            <div><dt>Guest list closes</dt><dd>Tuesday, 2 February</dd></div>
+            <div><dt>Guest list closes</dt><dd>Tuesday, 2 February 2027</dd></div>
             <div><dt>Entry</dt><dd>Complimentary as SKC's guest</dd></div>
           </dl>
         </div>
@@ -238,28 +277,46 @@
           <p class="head__sub">Since the room is kept to 20, every place is considered personally. Here's how it works:</p>
         </header>
 
-        <ol class="journey" id="journey">
-          <li class="journey__step is-active">
-            <span class="journey__dot"></span>
-            <h3>You join the guest list.</h3>
-            <p>Fill in a short form with a few reflective questions. It takes just a few minutes, and a note from us will reach your inbox right away.</p>
-          </li>
-          <li class="journey__step">
-            <span class="journey__dot"></span>
-            <h3>Our team calls you within 48 hours.</h3>
-            <p>A short call to tell you more about the morning and get to know you, so we can see together whether it's the right fit.</p>
-          </li>
-          <li class="journey__step">
-            <span class="journey__dot"></span>
-            <h3>You join our founders' community.</h3>
-            <p>Once we've connected, we'll welcome you into a private community, where we'll share a few reflective reads in the lead-up to the morning.</p>
-          </li>
-          <li class="journey__step journey__step--end">
-            <span class="journey__dot"></span>
-            <h3>10 February</h3>
-            <p>The morning itself, 9 to 11 am at SKC World, New Delhi.</p>
-          </li>
-        </ol>
+        <div class="journey fade" id="journey">
+          <svg class="road" id="road" aria-hidden="true" focusable="false">
+            <path id="roadTmp" fill="none" stroke="none"/>
+            <path id="roadEdge" class="road__edge" fill="none"/>
+            <path id="roadBody" class="road__body" fill="none"/>
+            <path id="roadDash" class="road__dash" fill="none"/>
+            <path id="roadProg" class="road__prog" fill="none"/>
+            <circle id="roadCar" class="road__car" r="11" cx="-60" cy="-60"/>
+          </svg>
+          <ol class="journey__steps">
+            <li class="journey__step is-active">
+              <span class="journey__dot">1</span>
+              <div class="journey__body">
+                <h3>You join the guest list.</h3>
+                <p>Fill in a short form with a few reflective questions. It takes just a few minutes, and a note from us will reach your inbox right away.</p>
+              </div>
+            </li>
+            <li class="journey__step">
+              <span class="journey__dot">2</span>
+              <div class="journey__body">
+                <h3>Our team calls you within 48 hours.</h3>
+                <p>A short call to tell you more about the morning and get to know you, so we can see together whether it's the right fit.</p>
+              </div>
+            </li>
+            <li class="journey__step">
+              <span class="journey__dot">3</span>
+              <div class="journey__body">
+                <h3>You join our founders' community.</h3>
+                <p>Once we've connected, we'll welcome you into a private community, where we'll share a few reflective reads in the lead-up to the morning.</p>
+              </div>
+            </li>
+            <li class="journey__step journey__step--end">
+              <span class="journey__dot">4</span>
+              <div class="journey__body">
+                <h3>10 February</h3>
+                <p>The morning itself, 9 to 11 am at SKC World, New Delhi.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -301,7 +358,7 @@
         <div class="fade">
           <!-- Register button 2 of 2. Opens the Zoho form once its link is added in script.js -->
           <a class="btn btn--white btn--lg js-register" href="https://zfrmz.in/vG6mjLl3vncC5oDPncPZ" target="_blank" rel="noopener">Join the Guestlist</a>
-          <p class="hero__note">Guest list closes 2 February</p>
+          <p class="hero__note">Guest list closes 2 February 2027</p>
         </div>
         <!-- TODO: "Have a question?" link, once a WhatsApp number or email is shared -->
       </div>
