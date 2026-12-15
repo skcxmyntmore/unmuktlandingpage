@@ -207,7 +207,7 @@ em { font-style: italic; }
 }
 .hero__title em { color: var(--coral); }
 .hero__title .dash { margin: 0 -.06em; }
-.hero__title { font-size: clamp(2.1rem, 6.6vw, 10rem); white-space: nowrap; letter-spacing: -.01em; }
+.hero__title { font-size: clamp(2.1rem, 6.1vw, 9.5rem); white-space: nowrap; letter-spacing: -.01em; }
 @media (max-width: 760px) { .hero__title { white-space: normal; text-wrap: balance; font-size: clamp(2.6rem, 11vw, 3.4rem); } }
 .hero__subtitle {
   font-family: var(--serif); color: var(--ink);
