@@ -7,8 +7,8 @@
   ------------------------------------------------------------------ */
   var REGISTER_URL = 'https://zfrmz.in/vG6mjLl3vncC5oDPncPZ';
 
-  // Guest list closes at the end of Tuesday, 2 February 2027 (IST).
-  var CLOSES_AT = new Date('2027-02-02T23:59:59+05:30');
+  // The session starts at 9 am IST on Wednesday, 10 February 2027.
+  var CLOSES_AT = new Date('2027-02-10T09:00:00+05:30');
 
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
