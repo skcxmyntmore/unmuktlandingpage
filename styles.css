@@ -638,7 +638,7 @@ body.modal-open { overflow: hidden; }
   .details__grid { grid-template-columns: 1fr; }
   .details__grid > div, .details__wide, .details__grid > div:first-child, .details__grid > div:last-child { grid-column: auto; }
   .stats { grid-template-columns: 1fr; gap: 1.4rem; }
-  .header__cta { display: none; }
-  .header__inner { gap: 1rem; }
-  .burger { margin-left: auto; }
+  .header__cta { padding: .65rem 1rem; font-size: .72rem; }
+  .header__inner { gap: .5rem; }
+  .burger { margin-left: 0; }
 }
