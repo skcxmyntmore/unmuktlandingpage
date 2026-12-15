@@ -511,6 +511,44 @@ em { font-style: italic; }
 .footer { background: var(--grey); color: var(--white); font-size: .9rem; text-align: center; }
 .footer__inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .8rem 2rem; padding: 1.8rem 0; }
 
+/* ---------- Form popup ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center; padding: 1rem;
+  visibility: hidden; opacity: 0;
+  transition: opacity .35s var(--ease), visibility 0s linear .35s;
+}
+.modal.is-open { visibility: visible; opacity: 1; transition: opacity .35s var(--ease); }
+.modal__backdrop { position: absolute; inset: 0; background: rgba(36, 36, 36, .6); backdrop-filter: blur(6px); }
+.modal__panel {
+  position: relative; display: flex; flex-direction: column;
+  width: min(760px, 100%); height: min(90vh, 900px);
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: 0 40px 90px -30px rgba(0, 0, 0, .55);
+  overflow: hidden;
+  transform: translateY(24px) scale(.97);
+  transition: transform .45s var(--ease);
+}
+.modal.is-open .modal__panel { transform: none; }
+.modal__close {
+  position: absolute; z-index: 3; top: .7rem; right: .7rem;
+  width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer;
+  display: grid; place-items: center;
+  background: var(--white); box-shadow: 0 6px 18px -6px rgba(36, 36, 36, .4);
+  transition: transform .3s var(--ease), background-color .3s var(--ease);
+}
+.modal__close:hover { transform: rotate(90deg); background: var(--blush); }
+.modal__close svg { width: 18px; height: 18px; fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; }
+.modal__loading { position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; margin: 0; color: var(--grey); }
+.modal__frame { position: relative; z-index: 1; flex: 1; width: 100%; border: 0; background: transparent; }
+.modal__fallback { position: relative; z-index: 2; margin: 0; padding: .6rem 1rem; text-align: center; font-size: .8rem; color: var(--grey); background: var(--white); border-top: 1px solid var(--line); }
+.modal__fallback a { color: var(--plum); font-weight: 600; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 680px) {
+  .modal { padding: .5rem; }
+  .modal__panel { height: 94vh; border-radius: var(--radius-sm); }
+}
+
 /* ---------- Toast ---------- */
 .toast {
   position: fixed; left: 50%; bottom: 1.5rem; z-index: 60;

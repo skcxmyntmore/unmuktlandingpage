@@ -53,17 +53,36 @@
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toast.classList.remove('is-show'); }, 2800);
   }
+  /* ---------- Form popup: the Zoho form opens on this same page ---------- */
+  var modal = $('#formModal');
+  var frame = $('#formFrame');
+  var closeBtn = $('.modal__close', modal);
+  var lastFocus = null;
+  function openForm() {
+    if (!frame.getAttribute('src')) frame.setAttribute('src', REGISTER_URL);
+    lastFocus = document.activeElement;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('modal-open');
+    closeBtn.focus();
+  }
+  function closeForm() {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('modal-open');
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
   $$('.js-register').forEach(function (btn) {
-    if (REGISTER_URL) {
-      btn.href = REGISTER_URL;
-      btn.target = '_blank';
-      btn.rel = 'noopener';
-      return;
-    }
     btn.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
       e.preventDefault();
-      showToast('The registration form opens here soon.');
+      closeMenu();
+      openForm();
     });
+  });
+  $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeForm); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) closeForm();
   });
 
   /* ---------- Fade-ins ---------- */

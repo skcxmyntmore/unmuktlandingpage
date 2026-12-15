@@ -333,6 +333,19 @@
     </div>
   </footer>
 
+  <!-- Registration form popup (Zoho form opens here, on the same page) -->
+  <div class="modal" id="formModal" role="dialog" aria-modal="true" aria-label="Join the Guestlist" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel">
+      <button class="modal__close" type="button" aria-label="Close the form" data-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+      <p class="modal__loading">Loading the form…</p>
+      <iframe class="modal__frame" id="formFrame" title="Join the Guestlist form" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <p class="modal__fallback">Trouble viewing the form? <a href="https://zfrmz.in/vG6mjLl3vncC5oDPncPZ" target="_blank" rel="noopener">Open it in a new tab</a></p>
+    </div>
+  </div>
+
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script src="script.js"></script>

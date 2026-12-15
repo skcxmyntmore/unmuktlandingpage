@@ -8,7 +8,7 @@ Static site, no build step. Open `index.html`, or serve the folder with any stat
 - `assets/abhishek-goel.jpg`: host portrait
 
 ## Registration
-The Join the Guestlist buttons open the Zoho form in a new tab. The link is set in `index.html` and as `REGISTER_URL` in `script.js`.
+The Join the Guestlist buttons open the Zoho form in a popup on the same page. The link is set in `index.html` and as `REGISTER_URL` in `script.js`.
 
 ## Pending
 - Abhishek's video (the "Why this workshop" frame is a placeholder with his photo)
