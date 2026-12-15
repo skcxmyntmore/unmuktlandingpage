@@ -187,7 +187,7 @@ em { font-style: italic; }
 }
 @keyframes breathe { from { opacity: .75; transform: translateX(-50%) scale(1); } to { opacity: 1; transform: translateX(-50%) scale(1.06); } }
 .hero > .hero__glow { display: none; }
-.hero__inner { position: relative; max-width: 920px; }
+.hero__inner { position: relative; max-width: 1100px; }
 
 .tag {
   display: inline-block; margin-bottom: 2rem;
@@ -206,10 +206,11 @@ em { font-style: italic; }
   margin-bottom: 1.4rem;
 }
 .hero__title em { color: var(--coral); }
-.hero__title { text-wrap: balance; }
+.hero__title { font-size: clamp(2.1rem, 5.2vw, 4rem); white-space: nowrap; letter-spacing: -.01em; }
+@media (max-width: 760px) { .hero__title { white-space: normal; text-wrap: balance; font-size: clamp(2.6rem, 11vw, 3.4rem); } }
 .hero__subtitle {
   font-family: var(--serif); color: var(--ink);
-  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
+  font-size: clamp(1.3rem, 2.4vw, 1.8rem);
   line-height: 1.2;
   margin-bottom: 1.5rem;
 }
