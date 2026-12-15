@@ -121,7 +121,7 @@
     cancelAnimationFrame(jRaf);
     var from = cur, to = lens[i];
     if (instant || reduceMotion) { cur = to; paint(); setStates(i); return; }
-    var t0 = null, dur = 900;
+    var t0 = null, dur = 450;
     jRaf = requestAnimationFrame(function step(t) {
       if (t0 === null) t0 = t;
       var p = Math.min((t - t0) / dur, 1);
@@ -170,7 +170,7 @@
     clearTimeout(jReset);
     jReset = setTimeout(function () { goTo(0, true); road.classList.remove('is-reset'); }, 550);
   }
-  function startJourney() { if (!jTimer) jTimer = setInterval(advance, 2000); }
+  function startJourney() { if (jTimer) return; setTimeout(advance, 250); jTimer = setInterval(advance, 1100); }
   function stopJourney() { clearInterval(jTimer); jTimer = null; }
 
   buildRoad();
