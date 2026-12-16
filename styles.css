@@ -230,6 +230,14 @@ em { font-style: italic; }
   border: 0;
   box-shadow: 0 10px 26px -14px rgba(36, 36, 36, .32);
 }
+@media (min-width: 900px) {
+  .hero { min-height: 0; padding: calc(var(--header-h) + .8rem) 1.5rem 7.5rem; }
+  .tag { margin-bottom: 1.1rem; }
+  .hero__title { margin-bottom: .9rem; }
+  .hero__lead { margin-bottom: 1.4rem; }
+  .hero__facts { margin-bottom: 1.6rem; }
+  .countdown__card { padding-block: 1.3rem; }
+}
 .hero__note { margin: 1.4rem 0 0; font-size: 1.15rem; font-weight: 500; color: var(--ink); }
 
 /* ---------- Countdown ---------- */
