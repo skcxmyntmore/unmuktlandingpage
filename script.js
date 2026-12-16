@@ -236,13 +236,4 @@
   }
   tickCountdown();
   setInterval(tickCountdown, 250);
-
-  /* ---------- Video ---------- */
-  var play = $('#videoPlay');
-  if (play) {
-    play.addEventListener('click', function () {
-      // TODO: replace with Abhishek's video (<video controls> or an embed) once shared.
-      showToast("Abhishek's video will play here once it's added.");
-    });
-  }
 })();
