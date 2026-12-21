@@ -329,7 +329,7 @@ em { font-style: italic; }
 .who__cta { margin-top: 2.2rem; text-align: center; }
 
 /* ---------- Speaker (editorial) ---------- */
-.speaker { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.speaker { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2.5rem, 6vw, 5.5rem); align-items: center; }
 .speaker__photo { margin: 0; }
 .speaker__photo img {
   width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 15%;
@@ -345,10 +345,7 @@ em { font-style: italic; }
   transition: color .25s var(--ease), text-decoration-color .25s var(--ease);
 }
 .speaker__photo figcaption a:hover { color: var(--coral); text-decoration-color: var(--coral); }
-.speaker__body .eyebrow { margin-bottom: 1rem; padding: .5rem 1.2rem; font-size: .85rem; }
-.speaker__body .h2 { font-size: clamp(2rem, 3.6vw, 2.9rem); margin-bottom: .5rem; }
-.speaker__body > p { font-size: .92rem; line-height: 1.65; margin-bottom: .85rem; }
-.speaker__body > .speaker__role { margin: 0 0 1.1rem; font-size: .95rem; font-weight: 500; color: var(--coral); }
+.speaker__body > .speaker__role { margin: 0 0 1.4rem; font-weight: 500; color: var(--coral); }
 .speaker__body > .speaker__pull {
   margin: 1.4rem 0 0; padding: 0;
   font-family: var(--serif); font-style: italic;
@@ -628,25 +625,15 @@ body.modal-open { overflow: hidden; }
 #speaker .speaker__photo img { aspect-ratio: 4 / 4.6; }
 #speaker { padding-block: 2.4rem 1.2rem; }
 #speaker .speaker { align-items: start; gap: clamp(1.8rem, 4vw, 3.5rem); }
-#speaker .speaker__body > p { font-size: .84rem; line-height: 1.55; margin-bottom: .65rem; }
-#speaker .speaker__body > .speaker__role { font-size: .88rem; margin-bottom: .8rem; }
-#speaker .speaker__body .eyebrow { margin-bottom: .7rem; padding: .4rem 1rem; font-size: .78rem; }
-#speaker .speaker__body .h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: .3rem; }
-#speaker .speaker__body > .speaker__pull { margin-top: .9rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
+#speaker #speaker .speaker__body > .speaker__role { font-size: .88rem; margin-bottom: .8rem; }
+#speaker #speaker #speaker .speaker__body > .speaker__pull { margin-top: .9rem; font-size: clamp(1.1rem, 1.7vw, 1.35rem); }
 #speaker .speaker__photo img { aspect-ratio: 4 / 4.3; }
 #speaker .stats { margin-top: 1.2rem; padding-top: 1rem; }
 #speaker .stats dt { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
 
-/* host: roomy again, photo and text aligned */
-#speaker { padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem); }
+/* host: same type and spacing as About the Session, bigger photo */
 #speaker .speaker { align-items: center; }
 #speaker .speaker__photo img { aspect-ratio: 4 / 5; }
-#speaker .speaker__body > p { font-size: 1rem; line-height: 1.7; margin-bottom: 1rem; }
-#speaker .speaker__body > .speaker__role { font-size: 1rem; margin-bottom: 1.2rem; }
-#speaker .speaker__body .h2 { font-size: clamp(2.2rem, 3.8vw, 3.2rem); }
-#speaker .speaker__body > .speaker__pull { margin-top: 1.6rem; font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
-#speaker .stats { margin-top: 2.6rem; padding-top: 2rem; }
-#speaker .stats dt { font-size: clamp(2rem, 3.4vw, 2.8rem); }
 
 /* hero: smaller logo sitting higher, tighter details-to-button gap */
 .hero__logo { width: clamp(150px, 19vw, 290px); margin-bottom: 4rem; }
