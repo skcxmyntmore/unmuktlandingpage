@@ -620,7 +620,7 @@ body.modal-open { overflow: hidden; }
 
 .speaker__body .h2 em { color: var(--plum); }
 
-.closing__line span { display: block; margin-top: .5rem; font-size: .62em; opacity: .92; }
+
 
 /* host section: fit on one screen */
 #speaker { padding-block: clamp(3.5rem, 6vh, 4.5rem) clamp(1.5rem, 3vh, 2.5rem); }
@@ -636,3 +636,28 @@ body.modal-open { overflow: hidden; }
 #speaker .speaker__photo img { aspect-ratio: 4 / 4.3; }
 #speaker .stats { margin-top: 1.2rem; padding-top: 1rem; }
 #speaker .stats dt { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+
+/* host: roomy again, photo and text aligned */
+#speaker { padding-block: clamp(4rem, 8vw, 6rem) clamp(3rem, 6vw, 4.5rem); }
+#speaker .speaker { align-items: center; }
+#speaker .speaker__photo img { aspect-ratio: 4 / 5; }
+#speaker .speaker__body > p { font-size: 1rem; line-height: 1.7; margin-bottom: 1rem; }
+#speaker .speaker__body > .speaker__role { font-size: 1rem; margin-bottom: 1.2rem; }
+#speaker .speaker__body .h2 { font-size: clamp(2.2rem, 3.8vw, 3.2rem); }
+#speaker .speaker__body > .speaker__pull { margin-top: 1.6rem; font-size: clamp(1.35rem, 2.1vw, 1.75rem); }
+#speaker .stats { margin-top: 2.6rem; padding-top: 2rem; }
+#speaker .stats dt { font-size: clamp(2rem, 3.4vw, 2.8rem); }
+
+/* hero: smaller logo sitting higher, tighter details-to-button gap */
+.hero__logo { width: clamp(150px, 19vw, 290px); margin-bottom: 4rem; }
+.hero__facts { margin-bottom: 1.6rem; }
+
+/* map label: one clear card, nothing overlapping it */
+.map__label {
+  left: calc(50% + 30px); top: calc(50% - 46px);
+  padding: .7rem 1rem; gap: .15rem;
+  background: #fff; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  text-shadow: none;
+}
+.map__label strong { font-size: 1.1rem; font-weight: 700; color: #000; }
+.map__label span { font-size: .9rem; font-weight: 500; color: #000; }
