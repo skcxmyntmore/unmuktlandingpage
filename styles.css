@@ -661,3 +661,10 @@ body.modal-open { overflow: hidden; }
 }
 .map__label strong { font-size: 1.1rem; font-weight: 700; color: #000; }
 .map__label span { font-size: .9rem; font-weight: 500; color: #000; }
+
+.inline-link {
+  color: var(--plum); font-weight: 600;
+  text-decoration: underline; text-decoration-color: rgba(100, 0, 78, .35); text-underline-offset: 3px;
+  transition: color .25s var(--ease), text-decoration-color .25s var(--ease);
+}
+.inline-link:hover { color: var(--coral); text-decoration-color: var(--coral); }
