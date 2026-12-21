@@ -256,13 +256,6 @@ em { font-style: italic; }
 @keyframes vennTop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(16px) scale(1.04); } }
 @keyframes vennSpin { to { transform: rotate(360deg); } }
 @keyframes vennQ { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
-.video figcaption { margin-top: 1rem; font-size: .88rem; font-style: italic; color: var(--grey); text-align: center; }
-.video figcaption a {
-  color: var(--plum); font-style: normal; font-weight: 600;
-  text-decoration: underline; text-decoration-color: rgba(100, 0, 78, .35); text-underline-offset: 3px;
-  transition: color .25s var(--ease), text-decoration-color .25s var(--ease);
-}
-.video figcaption a:hover { color: var(--coral); text-decoration-color: var(--coral); }
 
 /* ---------- Agenda ---------- */
 .agenda { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
