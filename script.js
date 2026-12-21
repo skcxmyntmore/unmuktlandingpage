@@ -7,9 +7,6 @@
   ------------------------------------------------------------------ */
   var REGISTER_URL = 'https://zfrmz.in/vG6mjLl3vncC5oDPncPZ';
 
-  // The session starts at 9 am IST on Wednesday, 10 February 2027.
-  var CLOSES_AT = new Date('2027-02-10T09:00:00+05:30');
-
   var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
@@ -209,31 +206,4 @@
   } else {
     counts.forEach(function (c) { c.textContent = c.dataset.to; });
   }
-
-  /* ---------- Countdown ---------- */
-  var cells = {
-    days: $('[data-unit="days"]'),
-    hours: $('[data-unit="hours"]'),
-    minutes: $('[data-unit="minutes"]'),
-    seconds: $('[data-unit="seconds"]')
-  };
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function setCell(el, val) {
-    if (el.textContent === val) return;
-    el.textContent = val;
-    if (!reduceMotion) {
-      el.classList.remove('is-flip');
-      void el.offsetWidth;
-      el.classList.add('is-flip');
-    }
-  }
-  function tickCountdown() {
-    var secs = Math.floor(Math.max(0, CLOSES_AT - new Date()) / 1000);
-    setCell(cells.days, pad(Math.floor(secs / 86400)));
-    setCell(cells.hours, pad(Math.floor(secs / 3600) % 24));
-    setCell(cells.minutes, pad(Math.floor(secs / 60) % 60));
-    setCell(cells.seconds, pad(secs % 60));
-  }
-  tickCountdown();
-  setInterval(tickCountdown, 250);
 })();
