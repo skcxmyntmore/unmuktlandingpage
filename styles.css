@@ -176,8 +176,8 @@ em { font-style: italic; }
 .hero {
   position: relative; overflow: hidden;
   min-height: 100svh;
-  display: grid; place-items: center;
-  padding: calc(var(--header-h) + 2rem) 1.5rem 4rem;
+  display: grid; grid-template-rows: 1fr auto 1fr; justify-items: center;
+  padding: 0 1.5rem;
   text-align: center; color: var(--ink);
   background: none;
 }
@@ -190,7 +190,8 @@ em { font-style: italic; }
 }
 @keyframes breathe { from { opacity: .75; transform: translateX(-50%) scale(1); } to { opacity: 1; transform: translateX(-50%) scale(1.06); } }
 .hero > .hero__glow { display: none; }
-.hero__inner { position: relative; max-width: 94vw; }
+.hero__main { grid-row: 2; position: relative; width: 100%; text-align: center; }
+.hero__sub { grid-row: 3; align-self: start; position: relative; width: 100%; padding: 3.6rem 0 3rem; }
 
 .tag {
   display: inline-block; margin-bottom: 2rem;
@@ -219,10 +220,10 @@ em { font-style: italic; }
   margin-bottom: 1.5rem;
 }
 .hero__subtitle em { color: var(--coral); }
-.hero__lead { margin: 0 auto 3.8rem; font-size: clamp(1rem, 1.5vw, 1.25rem); color: var(--grey); white-space: nowrap; }
+.hero__lead { margin: 0 auto; font-size: clamp(1rem, 1.5vw, 1.25rem); color: var(--grey); white-space: nowrap; }
 @media (max-width: 900px) { .hero__lead { white-space: normal; max-width: 36rem; } }
 .hero__facts {
-  list-style: none; margin: 0 auto 3.4rem; padding: 0;
+  list-style: none; margin: 0 auto 3.2rem; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem 0;
 }
 .hero__facts li { font-family: var(--pop); font-size: .95rem; font-weight: 500; color: var(--ink); }
@@ -231,7 +232,8 @@ em { font-style: italic; }
   width: 6px; height: 6px; margin: 0 1.2rem; border-radius: 50%; background: var(--coral);
 }
 @media (max-width: 680px) {
-  .hero__facts { flex-direction: column; }
+  .hero__sub { padding: 2rem 0 1.5rem; }
+  .hero__facts { flex-direction: column; margin-bottom: 1.8rem; gap: .25rem; }
   .hero__facts li + li::before { display: none; }
 }
 .hero__note { margin: 1.4rem 0 0; font-size: 1.15rem; font-weight: 500; color: var(--ink); }
@@ -593,3 +595,5 @@ body.modal-open { overflow: hidden; }
   .header__inner { gap: .5rem; }
   .burger { margin-left: 0; }
 }
+
+.speaker__body .h2 em { color: var(--plum); }
