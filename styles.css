@@ -238,13 +238,23 @@ em { font-style: italic; }
 .why .lead { margin-bottom: 1.6rem; }
 .video { margin: 0; }
 .video__frame {
-  position: relative; aspect-ratio: 4 / 3; overflow: hidden;
+  position: relative; overflow: hidden; padding: clamp(1rem, 3vw, 2rem);
   border-radius: var(--radius);
   box-shadow: var(--shadow-lg);
-  background: var(--plum);
+  background: var(--white);
 }
-.video__frame img { width: 100%; height: 100%; object-fit: cover; object-position: 40% 30%; transition: transform 1.2s var(--ease); }
-.video:hover img { transform: scale(1.03); }
+.venn { display: block; width: 100%; height: auto; font-family: var(--serif); }
+.venn circle, .venn g { transform-box: fill-box; transform-origin: center; }
+.venn__iq { animation: vennIQ 7s ease-in-out infinite; }
+.venn__eq { animation: vennEQ 7s ease-in-out infinite; }
+.venn__top { animation: vennTop 7s ease-in-out infinite; }
+.venn__ring { animation: vennSpin 40s linear infinite; }
+.venn__q { animation: vennQ 3.5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes vennIQ { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(34px, -26px); } }
+@keyframes vennEQ { 0%, 100% { transform: translate(0, 0); } 50% { transform: translate(-34px, -26px); } }
+@keyframes vennTop { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(16px) scale(1.04); } }
+@keyframes vennSpin { to { transform: rotate(360deg); } }
+@keyframes vennQ { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .video figcaption { margin-top: 1rem; font-size: .88rem; font-style: italic; color: var(--grey); text-align: center; }
 .video figcaption a {
   color: var(--plum); font-style: normal; font-weight: 600;
@@ -548,7 +558,7 @@ body.modal-open { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .fade, .journey__step { opacity: 1; transform: none; transition: none; }
-  .js-register, .js-register::before, .hero__glow, .aurora span, .card, .card::before, .card__icon, .road__dash, .journey__step.is-active .journey__dot { animation: none; }
+  .venn__iq, .venn__eq, .venn__top, .venn__ring, .venn__q, .js-register, .js-register::before, .hero__glow, .aurora span, .card, .card::before, .card__icon, .road__dash, .journey__step.is-active .journey__dot { animation: none; }
 }
 
 /* ---------- Responsive ---------- */
